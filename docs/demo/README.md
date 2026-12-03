@@ -6,23 +6,34 @@ dead-letter queue.
 
 ![Hookrail dashboard delivering webhooks live](hookrail-demo.gif)
 
-The clip above is the first ~15 seconds of a fuller ~2-minute walkthrough that also
-shows the per-delivery attempt timeline (eight attempts, every one a 500), the
-dead-letter queue with final errors, and the endpoints each on a different
-reliability path.
+- **[▶ 50-second walkthrough](https://mit112.github.io/hookrail/hookrail-demo.mp4)**
+  ([`hookrail-demo.mp4`](hookrail-demo.mp4)): the live overview, the retry path and
+  one delivery's attempt timeline, the dead-letter queue, and the endpoints.
+- **[Read-only demo](https://mit112.github.io/hookrail/)**: the real dashboard
+  serving a snapshot of a quickstart run, hosted on GitHub Pages with no backend.
 
-## Regenerating the GIF
+## How they are made
 
-The GIF is derived from the source screen recording with `ffmpeg`:
+Both come from the [quickstart](#see-it-yourself) stack after it has produced 10+
+minutes of traffic, so retries and dead letters are present. From `clients/web`:
 
 ```bash
-ffmpeg -ss 0 -t 15 -i hookrail-dashboard-demo-60s-60fps.mp4 \
+node scripts/record-demo.mjs            # → docs/demo/hookrail-demo.mp4 (Playwright + ffmpeg)
+node scripts/capture-demo-snapshot.mjs  # → src/demo/snapshot.json
+```
+
+The static demo is the normal SPA built with `VITE_STATIC_DEMO=1`: it answers the
+dashboard's API calls from `src/demo/snapshot.json` in the browser and refuses
+every write. `.github/workflows/demo-pages.yml` builds and publishes it, with the
+recording, on every push to `main` that touches `clients/web` or `docs/demo`.
+
+The GIF is the first ~15 seconds of the recording:
+
+```bash
+ffmpeg -ss 0 -t 15 -i docs/demo/hookrail-demo.mp4 \
   -filter_complex "fps=12,scale=900:-1:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3" \
   -y docs/demo/hookrail-demo.gif
 ```
-
-Adjust `-ss`/`-t` to pick a different window, or `scale`/`fps` to trade size for
-smoothness.
 
 ## See it yourself
 

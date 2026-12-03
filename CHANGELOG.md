@@ -2,6 +2,15 @@
 
 All notable changes documented here. Honest history — early entries include design corrections.
 
+## Unreleased
+
+- **Static read-only demo on GitHub Pages:** the dashboard SPA built with
+  `VITE_STATIC_DEMO=1` serves a captured snapshot of a quickstart run in the
+  browser, with a 50-second recorded walkthrough, so the public demo no longer
+  depends on a self-hosted backend. See `docs/demo/`.
+- **Fix:** the quickstart's dashboard now mounts the `dashboard-secret` volume;
+  without it the dashboard could not read its keys and exited on startup.
+
 ## [0.1.0] — 2026-07-01
 
 First tagged release. Consolidates P0 core delivery, P1 (Python SDK, admin

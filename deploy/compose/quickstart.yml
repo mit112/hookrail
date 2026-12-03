@@ -160,6 +160,7 @@ services:
       HOOKRAIL_DASHBOARD_INSECURE_COOKIE: "true"   # local http
       HOOKRAIL_DASHBOARD_DEMO_MODE: "true"
       HOOKRAIL_DASHBOARD_DEMO_USER: "demo"
+    volumes: [dashboard-secret:/run/secrets:ro]
     ports: ["8085:8085"]
     depends_on:
       admin: { condition: service_started }
