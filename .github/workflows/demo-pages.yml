@@ -1,0 +1,43 @@
+# Publishes the static read-only demo (the dashboard SPA built with
+# VITE_STATIC_DEMO=1 over src/demo/snapshot.json, plus the demo recording) to
+# GitHub Pages at https://mit112.github.io/hookrail/.
+name: demo-pages
+on:
+  push:
+    branches: [main]
+    paths: ["clients/web/**", "docs/demo/**", ".github/workflows/demo-pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: demo-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "npm", cache-dependency-path: clients/web/package-lock.json }
+      - run: npm ci
+        working-directory: clients/web
+      - run: npm run build -- --base=/hookrail/
+        working-directory: clients/web
+        env: { VITE_STATIC_DEMO: "1" }
+      # 404.html = index.html so deep links (/hookrail/deliveries/…) load the SPA.
+      - run: |
+          cp clients/web/dist/index.html clients/web/dist/404.html
+          cp docs/demo/hookrail-demo.mp4 clients/web/dist/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: clients/web/dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

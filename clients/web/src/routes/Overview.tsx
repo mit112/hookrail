@@ -88,6 +88,8 @@ const RIBBON = [
   { key: "other", label: "Other", cls: "neutral" },
 ] as const;
 
+const staticDemo = import.meta.env.VITE_STATIC_DEMO === "1";
+
 export function Overview() {
   const endpoints = useEndpoints(undefined, true);
   const deliveries = useDeliveries(undefined, undefined, true);
@@ -137,14 +139,19 @@ export function Overview() {
           <p className="overview-eyebrow">Public demo</p>
           <h1>Delivery overview</h1>
           <p className="overview-lede">
-            Hookrail is delivering demo webhooks live. Successful events land,
-            temporary failures retry, permanent failures go to dead letter.
+            {staticDemo
+              ? "A snapshot of Hookrail delivering demo webhooks."
+              : "Hookrail is delivering demo webhooks live."}{" "}
+            Successful events land, temporary failures retry, permanent failures go
+            to dead letter.
           </p>
         </div>
-        <span className="overview-live" aria-label="Live demo traffic">
-          <span aria-hidden="true" />
-          Live traffic
-        </span>
+        {!staticDemo && (
+          <span className="overview-live" aria-label="Live demo traffic">
+            <span aria-hidden="true" />
+            Live traffic
+          </span>
+        )}
       </header>
 
       <section className="pulse" aria-label="Recent delivery mix">

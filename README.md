@@ -22,7 +22,7 @@ are written down, chaos-tested, and honest about their limits.
 
 <p align="center">
   <img src="docs/demo/hookrail-demo.gif" alt="Hookrail admin dashboard delivering webhooks live — deliveries, retries, and dead letters" width="820">
-  <br><sub>The live delivery plane: events delivered, transient failures retried, and exhausted retries dead-lettered — all observable end to end. <a href="docs/demo/">▶ Full 2-minute walkthrough →</a></sub>
+  <br><sub>The live delivery plane: events delivered, transient failures retried, and exhausted retries dead-lettered — all observable end to end. <a href="https://mit112.github.io/hookrail/hookrail-demo.mp4">▶ 50-second walkthrough</a> · <a href="https://mit112.github.io/hookrail/">Explore the read-only demo →</a></sub>
 </p>
 
 ## Quickstart (2 minutes, no build)

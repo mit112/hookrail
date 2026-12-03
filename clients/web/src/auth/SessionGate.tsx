@@ -8,6 +8,21 @@ import { RoleProvider } from "./role";
 // DemoBanner explains the read-only public demo so a first-time visitor
 // understands what they are looking at.
 function DemoBanner() {
+  if (import.meta.env.VITE_STATIC_DEMO === "1") {
+    return (
+      <div className="demo-banner" role="status">
+        <strong>Read-only snapshot.</strong> These are real deliveries, retries, and
+        dead letters captured from a running Hookrail stack; write actions are
+        disabled.{" "}
+        <a href={`${import.meta.env.BASE_URL}hookrail-demo.mp4`} target="_blank" rel="noreferrer">
+          Watch it run live →
+        </a>{" "}
+        <a href="https://github.com/mit112/hookrail" target="_blank" rel="noreferrer">
+          See the code →
+        </a>
+      </div>
+    );
+  }
   return (
     <div className="demo-banner" role="status">
       <strong>Live read-only demo.</strong> You are signed in as a viewer — events
